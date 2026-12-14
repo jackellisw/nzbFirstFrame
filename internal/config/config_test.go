@@ -236,3 +236,21 @@ func toStrings(ls []Layer) []string {
 	}
 	return s
 }
+
+func TestUnnamedTargetsGetDistinctNamesOrFail(t *testing.T) {
+	cfg := Default()
+	cfg.Rclone.MountPath = "/mnt"
+	cfg.Targets = []Target{{Path: "a/one.mkv"}, {Path: "b/two.mkv"}}
+	if err := cfg.Finalize(); err != nil {
+		t.Fatal(err)
+	}
+	if cfg.Targets[0].Name != "one.mkv" || cfg.Targets[1].Name != "two.mkv" {
+		t.Errorf("names = %q, %q", cfg.Targets[0].Name, cfg.Targets[1].Name)
+	}
+
+	// Same file name in two folders would otherwise merge into one result.
+	cfg.Targets = []Target{{Path: "a/movie.mkv"}, {Path: "b/movie.mkv"}}
+	if err := cfg.Finalize(); err == nil || !strings.Contains(err.Error(), "duplicate target name") {
+		t.Errorf("want a duplicate-name error, got %v", err)
+	}
+}

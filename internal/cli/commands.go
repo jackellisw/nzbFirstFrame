@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"slices"
 	"strings"
 	"text/tabwriter"
 
@@ -13,6 +14,8 @@ import (
 
 	"github.com/jackellisw/nzbfirstframe/internal/config"
 	"github.com/jackellisw/nzbfirstframe/internal/profiler"
+	"github.com/jackellisw/nzbfirstframe/internal/render"
+	"github.com/jackellisw/nzbfirstframe/internal/result"
 )
 
 // loadConfig loads the config file and layers the CLI overrides on top.
@@ -68,16 +71,78 @@ func runProfile(ctx context.Context, name string, args []string, stdout, stderr 
 		return nil
 	}
 
-	out := stdout
-	if p := cfg.Output.Path; p != "" && p != "-" {
-		f, err := os.Create(p)
-		if err != nil {
+	rep, err := profiler.Run(ctx, profiler.Options{
+		Config:   cfg,
+		Mode:     mode,
+		Logger:   logger,
+		Progress: stderr,
+		Live:     isTerminal(stderr),
+		Width:    terminalOptions(stderr).Width,
+	})
+	if rep == nil {
+		return err
+	}
+	// A cancelled run still renders what it measured before stopping.
+	return errors.Join(err, writeReport(stdout, stderr, cfg.Output, rep))
+}
+
+// writeReport renders rep to the configured destination.
+func writeReport(stdout, stderr io.Writer, o config.OutputConfig, rep *result.Report) error {
+	if o.Path == "" || o.Path == "-" {
+		return render.Render(stdout, o.Format, rep, terminalOptions(stdout))
+	}
+	f, err := os.Create(o.Path)
+	if err != nil {
+		return err
+	}
+	if err := render.Render(f, o.Format, rep, render.Options{}); err != nil {
+		f.Close()
+		return err
+	}
+	if err := f.Close(); err != nil {
+		return err
+	}
+	fmt.Fprintf(stderr, "wrote %s\n", o.Path)
+	return nil
+}
+
+// runReport re-renders a report saved with -format json.
+func runReport(args []string, stdout, stderr io.Writer) error {
+	fs := newFlagSet("report", "report [flags] <results.json>", stderr)
+	out := config.OutputConfig{Format: config.FormatTerminal}
+	fs.Func("format", "output `format`: "+config.FormatNames()+" (default terminal)", func(v string) error {
+		out.Format = config.OutputFormat(strings.ToLower(v))
+		if !slices.Contains(config.OutputFormats, out.Format) {
+			return fmt.Errorf("want one of %s", config.FormatNames())
+		}
+		return nil
+	})
+	fs.StringVar(&out.Path, "o", "", "write to `file` (default stdout)")
+	fs.StringVar(&out.Path, "output", "", "write to `file` (same as -o)")
+	if err := parseFlags(fs, args); err != nil {
+		return err
+	}
+	// Flags may also follow the file: report run.json -format html.
+	file := fs.Arg(0)
+	if fs.NArg() > 0 {
+		if err := parseFlags(fs, fs.Args()[1:]); err != nil {
 			return err
 		}
-		defer f.Close()
-		out = f
 	}
-	return profiler.Run(ctx, profiler.Options{Config: cfg, Mode: mode, Logger: logger, Out: out})
+	if file == "" || fs.NArg() > 0 {
+		fs.Usage()
+		return codeError{exitUsage}
+	}
+	f, err := os.Open(file)
+	if err != nil {
+		return err
+	}
+	defer f.Close()
+	rep, err := result.Read(f)
+	if err != nil {
+		return fmt.Errorf("%s: %w", file, err)
+	}
+	return writeReport(stdout, stderr, out, rep)
 }
 
 func printPlan(w io.Writer, cfg *config.Config, mode profiler.Mode) {

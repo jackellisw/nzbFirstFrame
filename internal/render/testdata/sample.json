@@ -1,0 +1,1453 @@
+{
+  "tool": "nzbff v0.1.0 (fixture)",
+  "started": "2026-12-14T20:41:07Z",
+  "finished": "2026-12-14T20:49:52Z",
+  "settings": {
+    "iterations": 5,
+    "warmup": 1,
+    "timeout_ms": 60000,
+    "cooldown_ms": 2000,
+    "cold_cache": true
+  },
+  "layers": [
+    "jellyfin",
+    "rclone",
+    "infinidysk",
+    "usenet"
+  ],
+  "probes": [
+    {
+      "kind": "startup"
+    },
+    {
+      "kind": "seek",
+      "point": "10%"
+    },
+    {
+      "kind": "seek",
+      "point": "50%"
+    },
+    {
+      "kind": "seek",
+      "point": "90%"
+    }
+  ],
+  "targets": [
+    {
+      "name": "dune-part-two",
+      "runtime_ms": 9960000.0
+    },
+    {
+      "name": "severance-s02e01",
+      "runtime_ms": 3420000.0
+    }
+  ],
+  "samples": [
+    {
+      "target": "dune-part-two",
+      "layer": "jellyfin",
+      "kind": "startup",
+      "offset_ms": 0.0,
+      "iteration": 1,
+      "latency_ms": 2897.567
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "jellyfin",
+      "kind": "startup",
+      "offset_ms": 0.0,
+      "iteration": 2,
+      "latency_ms": 2316.307
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "jellyfin",
+      "kind": "startup",
+      "offset_ms": 0.0,
+      "iteration": 3,
+      "latency_ms": 2266.238
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "jellyfin",
+      "kind": "startup",
+      "offset_ms": 0.0,
+      "iteration": 4,
+      "latency_ms": 1862.175
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "jellyfin",
+      "kind": "startup",
+      "offset_ms": 0.0,
+      "iteration": 5,
+      "latency_ms": 1893.375
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "rclone",
+      "kind": "startup",
+      "offset_ms": 0.0,
+      "iteration": 1,
+      "latency_ms": 1752.457
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "rclone",
+      "kind": "startup",
+      "offset_ms": 0.0,
+      "iteration": 2,
+      "latency_ms": 1285.251
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "rclone",
+      "kind": "startup",
+      "offset_ms": 0.0,
+      "iteration": 3,
+      "latency_ms": 1457.854
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "rclone",
+      "kind": "startup",
+      "offset_ms": 0.0,
+      "iteration": 4,
+      "latency_ms": 1575.444
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "rclone",
+      "kind": "startup",
+      "offset_ms": 0.0,
+      "iteration": 5,
+      "latency_ms": 1306.881
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "infinidysk",
+      "kind": "startup",
+      "offset_ms": 0.0,
+      "iteration": 1,
+      "latency_ms": 1285.563
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "infinidysk",
+      "kind": "startup",
+      "offset_ms": 0.0,
+      "iteration": 2,
+      "latency_ms": 1008.459
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "infinidysk",
+      "kind": "startup",
+      "offset_ms": 0.0,
+      "iteration": 3,
+      "latency_ms": 1235.011
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "infinidysk",
+      "kind": "startup",
+      "offset_ms": 0.0,
+      "iteration": 4,
+      "latency_ms": 1192.44
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "infinidysk",
+      "kind": "startup",
+      "offset_ms": 0.0,
+      "iteration": 5,
+      "latency_ms": 1052.677
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "usenet",
+      "kind": "startup",
+      "offset_ms": 0.0,
+      "iteration": 1,
+      "latency_ms": 330.78
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "usenet",
+      "kind": "startup",
+      "offset_ms": 0.0,
+      "iteration": 2,
+      "latency_ms": 282.663
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "usenet",
+      "kind": "startup",
+      "offset_ms": 0.0,
+      "iteration": 3,
+      "latency_ms": 305.763
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "usenet",
+      "kind": "startup",
+      "offset_ms": 0.0,
+      "iteration": 4,
+      "latency_ms": 379.139
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "usenet",
+      "kind": "startup",
+      "offset_ms": 0.0,
+      "iteration": 5,
+      "latency_ms": 273.906
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "jellyfin",
+      "kind": "seek",
+      "point": "10%",
+      "offset_ms": 996000.0,
+      "iteration": 1,
+      "latency_ms": 2710.951
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "jellyfin",
+      "kind": "seek",
+      "point": "10%",
+      "offset_ms": 996000.0,
+      "iteration": 2,
+      "latency_ms": 2058.521
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "jellyfin",
+      "kind": "seek",
+      "point": "10%",
+      "offset_ms": 996000.0,
+      "iteration": 3,
+      "latency_ms": 1797.233
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "jellyfin",
+      "kind": "seek",
+      "point": "10%",
+      "offset_ms": 996000.0,
+      "iteration": 4,
+      "latency_ms": 1674.409
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "jellyfin",
+      "kind": "seek",
+      "point": "10%",
+      "offset_ms": 996000.0,
+      "iteration": 5,
+      "latency_ms": 2188.496
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "rclone",
+      "kind": "seek",
+      "point": "10%",
+      "offset_ms": 996000.0,
+      "iteration": 1,
+      "latency_ms": 1845.177
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "rclone",
+      "kind": "seek",
+      "point": "10%",
+      "offset_ms": 996000.0,
+      "iteration": 2,
+      "latency_ms": 1348.441
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "rclone",
+      "kind": "seek",
+      "point": "10%",
+      "offset_ms": 996000.0,
+      "iteration": 3,
+      "latency_ms": 1258.7
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "rclone",
+      "kind": "seek",
+      "point": "10%",
+      "offset_ms": 996000.0,
+      "iteration": 4,
+      "latency_ms": 1201.964
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "rclone",
+      "kind": "seek",
+      "point": "10%",
+      "offset_ms": 996000.0,
+      "iteration": 5,
+      "latency_ms": 1339.733
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "infinidysk",
+      "kind": "seek",
+      "point": "10%",
+      "offset_ms": 996000.0,
+      "iteration": 1,
+      "latency_ms": 1276.139
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "infinidysk",
+      "kind": "seek",
+      "point": "10%",
+      "offset_ms": 996000.0,
+      "iteration": 2,
+      "latency_ms": 845.443
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "infinidysk",
+      "kind": "seek",
+      "point": "10%",
+      "offset_ms": 996000.0,
+      "iteration": 3,
+      "latency_ms": 939.217
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "infinidysk",
+      "kind": "seek",
+      "point": "10%",
+      "offset_ms": 996000.0,
+      "iteration": 4,
+      "latency_ms": 916.928
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "infinidysk",
+      "kind": "seek",
+      "point": "10%",
+      "offset_ms": 996000.0,
+      "iteration": 5,
+      "latency_ms": 852.224
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "usenet",
+      "kind": "seek",
+      "point": "10%",
+      "offset_ms": 996000.0,
+      "iteration": 1,
+      "latency_ms": 227.92
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "usenet",
+      "kind": "seek",
+      "point": "10%",
+      "offset_ms": 996000.0,
+      "iteration": 2,
+      "latency_ms": 290.914
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "usenet",
+      "kind": "seek",
+      "point": "10%",
+      "offset_ms": 996000.0,
+      "iteration": 3,
+      "latency_ms": 246.592
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "usenet",
+      "kind": "seek",
+      "point": "10%",
+      "offset_ms": 996000.0,
+      "iteration": 4,
+      "latency_ms": 207.41
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "usenet",
+      "kind": "seek",
+      "point": "10%",
+      "offset_ms": 996000.0,
+      "iteration": 5,
+      "latency_ms": 244.439
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "jellyfin",
+      "kind": "seek",
+      "point": "50%",
+      "offset_ms": 4980000.0,
+      "iteration": 1,
+      "latency_ms": 2527.985
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "jellyfin",
+      "kind": "seek",
+      "point": "50%",
+      "offset_ms": 4980000.0,
+      "iteration": 2,
+      "latency_ms": 2135.693
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "jellyfin",
+      "kind": "seek",
+      "point": "50%",
+      "offset_ms": 4980000.0,
+      "iteration": 3,
+      "latency_ms": 1747.54
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "jellyfin",
+      "kind": "seek",
+      "point": "50%",
+      "offset_ms": 4980000.0,
+      "iteration": 4,
+      "latency_ms": 0,
+      "error": "ffmpeg: context deadline exceeded after 60s"
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "jellyfin",
+      "kind": "seek",
+      "point": "50%",
+      "offset_ms": 4980000.0,
+      "iteration": 5,
+      "latency_ms": 1957.833
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "rclone",
+      "kind": "seek",
+      "point": "50%",
+      "offset_ms": 4980000.0,
+      "iteration": 1,
+      "latency_ms": 1797.74
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "rclone",
+      "kind": "seek",
+      "point": "50%",
+      "offset_ms": 4980000.0,
+      "iteration": 2,
+      "latency_ms": 1372.22
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "rclone",
+      "kind": "seek",
+      "point": "50%",
+      "offset_ms": 4980000.0,
+      "iteration": 3,
+      "latency_ms": 1272.806
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "rclone",
+      "kind": "seek",
+      "point": "50%",
+      "offset_ms": 4980000.0,
+      "iteration": 4,
+      "latency_ms": 1056.448
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "rclone",
+      "kind": "seek",
+      "point": "50%",
+      "offset_ms": 4980000.0,
+      "iteration": 5,
+      "latency_ms": 1229.386
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "infinidysk",
+      "kind": "seek",
+      "point": "50%",
+      "offset_ms": 4980000.0,
+      "iteration": 1,
+      "latency_ms": 1430.886
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "infinidysk",
+      "kind": "seek",
+      "point": "50%",
+      "offset_ms": 4980000.0,
+      "iteration": 2,
+      "latency_ms": 964.662
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "infinidysk",
+      "kind": "seek",
+      "point": "50%",
+      "offset_ms": 4980000.0,
+      "iteration": 3,
+      "latency_ms": 1128.087
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "infinidysk",
+      "kind": "seek",
+      "point": "50%",
+      "offset_ms": 4980000.0,
+      "iteration": 4,
+      "latency_ms": 1014.904
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "infinidysk",
+      "kind": "seek",
+      "point": "50%",
+      "offset_ms": 4980000.0,
+      "iteration": 5,
+      "latency_ms": 1062.967
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "usenet",
+      "kind": "seek",
+      "point": "50%",
+      "offset_ms": 4980000.0,
+      "iteration": 1,
+      "latency_ms": 284.416
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "usenet",
+      "kind": "seek",
+      "point": "50%",
+      "offset_ms": 4980000.0,
+      "iteration": 2,
+      "latency_ms": 275.873
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "usenet",
+      "kind": "seek",
+      "point": "50%",
+      "offset_ms": 4980000.0,
+      "iteration": 3,
+      "latency_ms": 312.541
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "usenet",
+      "kind": "seek",
+      "point": "50%",
+      "offset_ms": 4980000.0,
+      "iteration": 4,
+      "latency_ms": 290.272
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "usenet",
+      "kind": "seek",
+      "point": "50%",
+      "offset_ms": 4980000.0,
+      "iteration": 5,
+      "latency_ms": 290.946
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "jellyfin",
+      "kind": "seek",
+      "point": "90%",
+      "offset_ms": 8964000.0,
+      "iteration": 1,
+      "latency_ms": 4235.086
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "jellyfin",
+      "kind": "seek",
+      "point": "90%",
+      "offset_ms": 8964000.0,
+      "iteration": 2,
+      "latency_ms": 3065.869
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "jellyfin",
+      "kind": "seek",
+      "point": "90%",
+      "offset_ms": 8964000.0,
+      "iteration": 3,
+      "latency_ms": 2217.724
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "jellyfin",
+      "kind": "seek",
+      "point": "90%",
+      "offset_ms": 8964000.0,
+      "iteration": 4,
+      "latency_ms": 2470.702
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "jellyfin",
+      "kind": "seek",
+      "point": "90%",
+      "offset_ms": 8964000.0,
+      "iteration": 5,
+      "latency_ms": 2291.032
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "rclone",
+      "kind": "seek",
+      "point": "90%",
+      "offset_ms": 8964000.0,
+      "iteration": 1,
+      "latency_ms": 2638.861
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "rclone",
+      "kind": "seek",
+      "point": "90%",
+      "offset_ms": 8964000.0,
+      "iteration": 2,
+      "latency_ms": 1352.146
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "rclone",
+      "kind": "seek",
+      "point": "90%",
+      "offset_ms": 8964000.0,
+      "iteration": 3,
+      "latency_ms": 1473.578
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "rclone",
+      "kind": "seek",
+      "point": "90%",
+      "offset_ms": 8964000.0,
+      "iteration": 4,
+      "latency_ms": 1327.705
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "rclone",
+      "kind": "seek",
+      "point": "90%",
+      "offset_ms": 8964000.0,
+      "iteration": 5,
+      "latency_ms": 1293.145
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "infinidysk",
+      "kind": "seek",
+      "point": "90%",
+      "offset_ms": 8964000.0,
+      "iteration": 1,
+      "latency_ms": 2020.395
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "infinidysk",
+      "kind": "seek",
+      "point": "90%",
+      "offset_ms": 8964000.0,
+      "iteration": 2,
+      "latency_ms": 1463.158
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "infinidysk",
+      "kind": "seek",
+      "point": "90%",
+      "offset_ms": 8964000.0,
+      "iteration": 3,
+      "latency_ms": 1172.036
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "infinidysk",
+      "kind": "seek",
+      "point": "90%",
+      "offset_ms": 8964000.0,
+      "iteration": 4,
+      "latency_ms": 1167.305
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "infinidysk",
+      "kind": "seek",
+      "point": "90%",
+      "offset_ms": 8964000.0,
+      "iteration": 5,
+      "latency_ms": 1631.289
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "usenet",
+      "kind": "seek",
+      "point": "90%",
+      "offset_ms": 8964000.0,
+      "iteration": 1,
+      "latency_ms": 379.506
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "usenet",
+      "kind": "seek",
+      "point": "90%",
+      "offset_ms": 8964000.0,
+      "iteration": 2,
+      "latency_ms": 388.159
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "usenet",
+      "kind": "seek",
+      "point": "90%",
+      "offset_ms": 8964000.0,
+      "iteration": 3,
+      "latency_ms": 366.093
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "usenet",
+      "kind": "seek",
+      "point": "90%",
+      "offset_ms": 8964000.0,
+      "iteration": 4,
+      "latency_ms": 278.976
+    },
+    {
+      "target": "dune-part-two",
+      "layer": "usenet",
+      "kind": "seek",
+      "point": "90%",
+      "offset_ms": 8964000.0,
+      "iteration": 5,
+      "latency_ms": 389.531
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "jellyfin",
+      "kind": "startup",
+      "offset_ms": 0.0,
+      "iteration": 1,
+      "latency_ms": 1693.092
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "jellyfin",
+      "kind": "startup",
+      "offset_ms": 0.0,
+      "iteration": 2,
+      "latency_ms": 1942.123
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "jellyfin",
+      "kind": "startup",
+      "offset_ms": 0.0,
+      "iteration": 3,
+      "latency_ms": 1677.952
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "jellyfin",
+      "kind": "startup",
+      "offset_ms": 0.0,
+      "iteration": 4,
+      "latency_ms": 1715.652
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "jellyfin",
+      "kind": "startup",
+      "offset_ms": 0.0,
+      "iteration": 5,
+      "latency_ms": 1994.645
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "rclone",
+      "kind": "startup",
+      "offset_ms": 0.0,
+      "iteration": 1,
+      "latency_ms": 1413.5
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "rclone",
+      "kind": "startup",
+      "offset_ms": 0.0,
+      "iteration": 2,
+      "latency_ms": 1267.834
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "rclone",
+      "kind": "startup",
+      "offset_ms": 0.0,
+      "iteration": 3,
+      "latency_ms": 1083.232
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "rclone",
+      "kind": "startup",
+      "offset_ms": 0.0,
+      "iteration": 4,
+      "latency_ms": 1023.319
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "rclone",
+      "kind": "startup",
+      "offset_ms": 0.0,
+      "iteration": 5,
+      "latency_ms": 1069.232
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "infinidysk",
+      "kind": "startup",
+      "offset_ms": 0.0,
+      "iteration": 1,
+      "latency_ms": 1235.673
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "infinidysk",
+      "kind": "startup",
+      "offset_ms": 0.0,
+      "iteration": 2,
+      "latency_ms": 1157.603
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "infinidysk",
+      "kind": "startup",
+      "offset_ms": 0.0,
+      "iteration": 3,
+      "latency_ms": 793.322
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "infinidysk",
+      "kind": "startup",
+      "offset_ms": 0.0,
+      "iteration": 4,
+      "latency_ms": 968.302
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "infinidysk",
+      "kind": "startup",
+      "offset_ms": 0.0,
+      "iteration": 5,
+      "latency_ms": 972.383
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "usenet",
+      "kind": "startup",
+      "offset_ms": 0.0,
+      "iteration": 1,
+      "latency_ms": 250.393
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "usenet",
+      "kind": "startup",
+      "offset_ms": 0.0,
+      "iteration": 2,
+      "latency_ms": 223.634
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "usenet",
+      "kind": "startup",
+      "offset_ms": 0.0,
+      "iteration": 3,
+      "latency_ms": 282.208
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "usenet",
+      "kind": "startup",
+      "offset_ms": 0.0,
+      "iteration": 4,
+      "latency_ms": 235.979
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "usenet",
+      "kind": "startup",
+      "offset_ms": 0.0,
+      "iteration": 5,
+      "latency_ms": 268.011
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "jellyfin",
+      "kind": "seek",
+      "point": "10%",
+      "offset_ms": 342000.0,
+      "iteration": 1,
+      "latency_ms": 1773.389
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "jellyfin",
+      "kind": "seek",
+      "point": "10%",
+      "offset_ms": 342000.0,
+      "iteration": 2,
+      "latency_ms": 1470.493
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "jellyfin",
+      "kind": "seek",
+      "point": "10%",
+      "offset_ms": 342000.0,
+      "iteration": 3,
+      "latency_ms": 1770.135
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "jellyfin",
+      "kind": "seek",
+      "point": "10%",
+      "offset_ms": 342000.0,
+      "iteration": 4,
+      "latency_ms": 1665.541
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "jellyfin",
+      "kind": "seek",
+      "point": "10%",
+      "offset_ms": 342000.0,
+      "iteration": 5,
+      "latency_ms": 1839.921
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "rclone",
+      "kind": "seek",
+      "point": "10%",
+      "offset_ms": 342000.0,
+      "iteration": 1,
+      "latency_ms": 1416.712
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "rclone",
+      "kind": "seek",
+      "point": "10%",
+      "offset_ms": 342000.0,
+      "iteration": 2,
+      "latency_ms": 1009.577
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "rclone",
+      "kind": "seek",
+      "point": "10%",
+      "offset_ms": 342000.0,
+      "iteration": 3,
+      "latency_ms": 980.555
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "rclone",
+      "kind": "seek",
+      "point": "10%",
+      "offset_ms": 342000.0,
+      "iteration": 4,
+      "latency_ms": 926.9
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "rclone",
+      "kind": "seek",
+      "point": "10%",
+      "offset_ms": 342000.0,
+      "iteration": 5,
+      "latency_ms": 1395.924
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "infinidysk",
+      "kind": "seek",
+      "point": "10%",
+      "offset_ms": 342000.0,
+      "iteration": 1,
+      "latency_ms": 1270.346
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "infinidysk",
+      "kind": "seek",
+      "point": "10%",
+      "offset_ms": 342000.0,
+      "iteration": 2,
+      "latency_ms": 1032.718
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "infinidysk",
+      "kind": "seek",
+      "point": "10%",
+      "offset_ms": 342000.0,
+      "iteration": 3,
+      "latency_ms": 902.45
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "infinidysk",
+      "kind": "seek",
+      "point": "10%",
+      "offset_ms": 342000.0,
+      "iteration": 4,
+      "latency_ms": 723.696
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "infinidysk",
+      "kind": "seek",
+      "point": "10%",
+      "offset_ms": 342000.0,
+      "iteration": 5,
+      "latency_ms": 741.083
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "usenet",
+      "kind": "seek",
+      "point": "10%",
+      "offset_ms": 342000.0,
+      "iteration": 1,
+      "latency_ms": 170.155
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "usenet",
+      "kind": "seek",
+      "point": "10%",
+      "offset_ms": 342000.0,
+      "iteration": 2,
+      "latency_ms": 227.192
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "usenet",
+      "kind": "seek",
+      "point": "10%",
+      "offset_ms": 342000.0,
+      "iteration": 3,
+      "latency_ms": 209.862
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "usenet",
+      "kind": "seek",
+      "point": "10%",
+      "offset_ms": 342000.0,
+      "iteration": 4,
+      "latency_ms": 193.389
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "usenet",
+      "kind": "seek",
+      "point": "10%",
+      "offset_ms": 342000.0,
+      "iteration": 5,
+      "latency_ms": 219.677
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "jellyfin",
+      "kind": "seek",
+      "point": "50%",
+      "offset_ms": 1710000.0,
+      "iteration": 1,
+      "latency_ms": 2103.595
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "jellyfin",
+      "kind": "seek",
+      "point": "50%",
+      "offset_ms": 1710000.0,
+      "iteration": 2,
+      "latency_ms": 1742.533
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "jellyfin",
+      "kind": "seek",
+      "point": "50%",
+      "offset_ms": 1710000.0,
+      "iteration": 3,
+      "latency_ms": 1472.629
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "jellyfin",
+      "kind": "seek",
+      "point": "50%",
+      "offset_ms": 1710000.0,
+      "iteration": 4,
+      "latency_ms": 1799.954
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "jellyfin",
+      "kind": "seek",
+      "point": "50%",
+      "offset_ms": 1710000.0,
+      "iteration": 5,
+      "latency_ms": 1529.091
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "rclone",
+      "kind": "seek",
+      "point": "50%",
+      "offset_ms": 1710000.0,
+      "iteration": 1,
+      "latency_ms": 1384.653
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "rclone",
+      "kind": "seek",
+      "point": "50%",
+      "offset_ms": 1710000.0,
+      "iteration": 2,
+      "latency_ms": 903.9
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "rclone",
+      "kind": "seek",
+      "point": "50%",
+      "offset_ms": 1710000.0,
+      "iteration": 3,
+      "latency_ms": 1183.181
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "rclone",
+      "kind": "seek",
+      "point": "50%",
+      "offset_ms": 1710000.0,
+      "iteration": 4,
+      "latency_ms": 1136.719
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "rclone",
+      "kind": "seek",
+      "point": "50%",
+      "offset_ms": 1710000.0,
+      "iteration": 5,
+      "latency_ms": 1158.417
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "infinidysk",
+      "kind": "seek",
+      "point": "50%",
+      "offset_ms": 1710000.0,
+      "iteration": 1,
+      "latency_ms": 1396.703
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "infinidysk",
+      "kind": "seek",
+      "point": "50%",
+      "offset_ms": 1710000.0,
+      "iteration": 2,
+      "latency_ms": 887.003
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "infinidysk",
+      "kind": "seek",
+      "point": "50%",
+      "offset_ms": 1710000.0,
+      "iteration": 3,
+      "latency_ms": 1044.419
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "infinidysk",
+      "kind": "seek",
+      "point": "50%",
+      "offset_ms": 1710000.0,
+      "iteration": 4,
+      "latency_ms": 851.813
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "infinidysk",
+      "kind": "seek",
+      "point": "50%",
+      "offset_ms": 1710000.0,
+      "iteration": 5,
+      "latency_ms": 906.439
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "usenet",
+      "kind": "seek",
+      "point": "50%",
+      "offset_ms": 1710000.0,
+      "iteration": 1,
+      "latency_ms": 214.792
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "usenet",
+      "kind": "seek",
+      "point": "50%",
+      "offset_ms": 1710000.0,
+      "iteration": 2,
+      "latency_ms": 223.601
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "usenet",
+      "kind": "seek",
+      "point": "50%",
+      "offset_ms": 1710000.0,
+      "iteration": 3,
+      "latency_ms": 254.879
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "usenet",
+      "kind": "seek",
+      "point": "50%",
+      "offset_ms": 1710000.0,
+      "iteration": 4,
+      "latency_ms": 236.411
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "usenet",
+      "kind": "seek",
+      "point": "50%",
+      "offset_ms": 1710000.0,
+      "iteration": 5,
+      "latency_ms": 228.943
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "jellyfin",
+      "kind": "seek",
+      "point": "90%",
+      "offset_ms": 3078000.0,
+      "iteration": 1,
+      "latency_ms": 2952.539
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "jellyfin",
+      "kind": "seek",
+      "point": "90%",
+      "offset_ms": 3078000.0,
+      "iteration": 2,
+      "latency_ms": 1740.145
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "jellyfin",
+      "kind": "seek",
+      "point": "90%",
+      "offset_ms": 3078000.0,
+      "iteration": 3,
+      "latency_ms": 2206.28
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "jellyfin",
+      "kind": "seek",
+      "point": "90%",
+      "offset_ms": 3078000.0,
+      "iteration": 4,
+      "latency_ms": 1953.186
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "jellyfin",
+      "kind": "seek",
+      "point": "90%",
+      "offset_ms": 3078000.0,
+      "iteration": 5,
+      "latency_ms": 1879.616
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "rclone",
+      "kind": "seek",
+      "point": "90%",
+      "offset_ms": 3078000.0,
+      "iteration": 1,
+      "latency_ms": 1386.654
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "rclone",
+      "kind": "seek",
+      "point": "90%",
+      "offset_ms": 3078000.0,
+      "iteration": 2,
+      "latency_ms": 1400.42
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "rclone",
+      "kind": "seek",
+      "point": "90%",
+      "offset_ms": 3078000.0,
+      "iteration": 3,
+      "latency_ms": 1209.001
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "rclone",
+      "kind": "seek",
+      "point": "90%",
+      "offset_ms": 3078000.0,
+      "iteration": 4,
+      "latency_ms": 1173.199
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "rclone",
+      "kind": "seek",
+      "point": "90%",
+      "offset_ms": 3078000.0,
+      "iteration": 5,
+      "latency_ms": 1570.506
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "infinidysk",
+      "kind": "seek",
+      "point": "90%",
+      "offset_ms": 3078000.0,
+      "iteration": 1,
+      "latency_ms": 1317.302
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "infinidysk",
+      "kind": "seek",
+      "point": "90%",
+      "offset_ms": 3078000.0,
+      "iteration": 2,
+      "latency_ms": 956.868
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "infinidysk",
+      "kind": "seek",
+      "point": "90%",
+      "offset_ms": 3078000.0,
+      "iteration": 3,
+      "latency_ms": 911.652
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "infinidysk",
+      "kind": "seek",
+      "point": "90%",
+      "offset_ms": 3078000.0,
+      "iteration": 4,
+      "latency_ms": 974.127
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "infinidysk",
+      "kind": "seek",
+      "point": "90%",
+      "offset_ms": 3078000.0,
+      "iteration": 5,
+      "latency_ms": 876.887
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "usenet",
+      "kind": "seek",
+      "point": "90%",
+      "offset_ms": 3078000.0,
+      "iteration": 1,
+      "latency_ms": 0,
+      "error": "nntp: 430 no such article"
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "usenet",
+      "kind": "seek",
+      "point": "90%",
+      "offset_ms": 3078000.0,
+      "iteration": 2,
+      "latency_ms": 0,
+      "error": "nntp: 430 no such article"
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "usenet",
+      "kind": "seek",
+      "point": "90%",
+      "offset_ms": 3078000.0,
+      "iteration": 3,
+      "latency_ms": 0,
+      "error": "nntp: 430 no such article"
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "usenet",
+      "kind": "seek",
+      "point": "90%",
+      "offset_ms": 3078000.0,
+      "iteration": 4,
+      "latency_ms": 0,
+      "error": "nntp: 430 no such article"
+    },
+    {
+      "target": "severance-s02e01",
+      "layer": "usenet",
+      "kind": "seek",
+      "point": "90%",
+      "offset_ms": 3078000.0,
+      "iteration": 5,
+      "latency_ms": 0,
+      "error": "nntp: 430 no such article"
+    }
+  ]
+}

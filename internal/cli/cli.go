@@ -8,9 +8,13 @@ import (
 	"fmt"
 	"io"
 	"log/slog"
+	"os"
 	"strings"
 
+	"golang.org/x/term"
+
 	"github.com/jackellisw/nzbfirstframe/internal/config"
+	"github.com/jackellisw/nzbfirstframe/internal/render"
 	"github.com/jackellisw/nzbfirstframe/internal/version"
 )
 
@@ -23,6 +27,7 @@ Commands:
   run        Measure startup (first frame) and seek times
   startup    Measure startup time to first frame only
   seek       Measure seek times only
+  report     Re-render a saved JSON report (e.g. as HTML)
   config     Inspect, validate or create a config file
   version    Print version information
 
@@ -57,6 +62,8 @@ func Main(ctx context.Context, args []string, stdout, stderr io.Writer) int {
 		err = runProfile(ctx, "startup", rest, stdout, stderr)
 	case "seek":
 		err = runProfile(ctx, "seek", rest, stdout, stderr)
+	case "report":
+		err = runReport(rest, stdout, stderr)
 	case "config":
 		err = runConfig(rest, stdout, stderr)
 	case "version", "-version", "--version":
@@ -114,6 +121,25 @@ func newLogger(cfg *config.Config, w io.Writer) *slog.Logger {
 		return slog.New(slog.NewJSONHandler(w, opts))
 	}
 	return slog.New(slog.NewTextHandler(w, opts))
+}
+
+// isTerminal reports whether w is a terminal.
+func isTerminal(w io.Writer) bool {
+	f, ok := w.(*os.File)
+	return ok && term.IsTerminal(int(f.Fd()))
+}
+
+// terminalOptions sizes and colours terminal output for w. NO_COLOR
+// (https://no-color.org) turns colour off.
+func terminalOptions(w io.Writer) render.Options {
+	if !isTerminal(w) {
+		return render.Options{Width: 80}
+	}
+	width, _, err := term.GetSize(int(w.(*os.File).Fd()))
+	if err != nil || width <= 0 {
+		width = 80
+	}
+	return render.Options{Color: os.Getenv("NO_COLOR") == "", Width: width}
 }
 
 // indentErr puts each joined error on its own line.

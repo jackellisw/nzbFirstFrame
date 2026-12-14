@@ -30,10 +30,17 @@ var AllLayers = []Layer{LayerJellyfin, LayerRclone, LayerInfinidysk, LayerUsenet
 type OutputFormat string
 
 const (
-	FormatTable OutputFormat = "table"
-	FormatJSON  OutputFormat = "json"
-	FormatCSV   OutputFormat = "csv"
+	FormatTerminal OutputFormat = "terminal" // charts for a human at a terminal
+	FormatHTML     OutputFormat = "html"     // self-contained report page
+	FormatJSON     OutputFormat = "json"     // full report; re-render it with `nzbff report`
+	FormatCSV      OutputFormat = "csv"      // one row per sample
 )
+
+// OutputFormats lists every format, in the order help text shows them.
+var OutputFormats = []OutputFormat{FormatTerminal, FormatHTML, FormatJSON, FormatCSV}
+
+// FormatNames is OutputFormats for messages: "terminal, html, json, csv".
+func FormatNames() string { return joinNames(OutputFormats) }
 
 // Config is the full, resolved profiler configuration.
 type Config struct {
@@ -97,7 +104,8 @@ type ProfileConfig struct {
 	Timeout Duration `yaml:"timeout"`
 	// Cooldown is the pause between iterations.
 	Cooldown Duration `yaml:"cooldown"`
-	// ColdCache flushes the rclone VFS cache (via rc) before every iteration.
+	// ColdCache makes rclone forget the file (rc vfs/forget) before every
+	// iteration. It drops the directory entry, not cached file data.
 	ColdCache bool `yaml:"cold_cache"`
 	// SeekPoints are the positions to seek to, e.g. "10%", "50%", "00:42:00", "90s".
 	SeekPoints []SeekPoint `yaml:"seek_points"`
@@ -146,7 +154,7 @@ func Default() *Config {
 			},
 		},
 		Tools:  ToolsConfig{FFprobe: "ffprobe", FFmpeg: "ffmpeg"},
-		Output: OutputConfig{Format: FormatTable},
+		Output: OutputConfig{Format: FormatTerminal},
 		Log:    LogConfig{Level: "info", Format: "text"},
 	}
 }

@@ -1,0 +1,58 @@
+
+  nzbff v0.1.0                                         14 Dec 2026 20:41 · 8m45s
+  time to first frame and seek latency, per layer
+  5 runs · 1 warmup · cold cache
+
+  dune-part-two  2h46m                                                p50    p95
+
+    startup   jellyfin    ██████████████████████▋░░░░░              2.27s  2.78s
+              rclone      ██████████████▋░░                         1.46s  1.72s
+              infinidysk  ███████████▉░                             1.19s  1.28s
+              usenet      ███░                                      306ms  369ms
+
+    seek 10%  jellyfin    ████████████████████▋░░░░░                2.06s  2.61s
+              rclone      █████████████▍░░░                         1.34s  1.75s
+              infinidysk  █████████▏░░                              917ms  1.21s
+              usenet      ██▌                                       244ms  282ms
+
+    seek 50%  jellyfin    ████████████████████▌░░░░  1/5 failed     2.05s  2.47s
+              rclone      ████████████▊░░░░                         1.27s  1.71s
+              infinidysk  ██████████▋░░░                            1.06s  1.37s
+              usenet      ██▉                                       290ms  308ms
+
+    seek 90%  jellyfin    ████████████████████████▊░░░░░░░░░░░░░░░  2.47s  4.00s
+              rclone      █████████████▌░░░░░░░░░░                  1.35s  2.41s
+              infinidysk  ██████████████▋░░░░                       1.46s  1.94s
+              usenet      ███▊                                      380ms  389ms
+
+    where the time goes · startup p50 2.27s
+    ██████████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒█████████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+    usenet 306ms · infinidysk +887ms · rclone +265ms · jellyfin +808ms
+
+  severance-s02e01  57m00s                                            p50    p95
+
+    startup   jellyfin    ████████████████████████▌░░░              1.72s  1.98s
+              rclone      ███████████████▌░░░░                      1.08s  1.38s
+              infinidysk  █████████████▉░░░                         972ms  1.22s
+              usenet      ███▋                                      250ms  279ms
+
+    seek 10%  jellyfin    █████████████████████████▎                1.77s  1.83s
+              rclone      ██████████████▍░░░░░                      1.01s  1.41s
+              infinidysk  ████████████▉░░░░                         902ms  1.22s
+              usenet      ███                                       210ms  226ms
+
+    seek 50%  jellyfin    ████████████████████████▉░░░░             1.74s  2.04s
+              rclone      ████████████████▌░░                       1.16s  1.34s
+              infinidysk  ████████████▉░░░░░░                       906ms  1.33s
+              usenet      ███▎                                      229ms  251ms
+
+    seek 90%  jellyfin    ███████████████████████████▉░░░░░░░░░░░░  1.95s  2.80s
+              rclone      ███████████████████▊░░                    1.39s  1.54s
+              infinidysk  █████████████▋░░░░                        957ms  1.25s
+              usenet      ✕ nntp: 430 no such article
+
+    where the time goes · startup p50 1.72s
+    ███████████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒█████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+    usenet 250ms · infinidysk +722ms · rclone +111ms · jellyfin +632ms
+
+  █ p50  ░ p95 · nzbff report <file> -format html for the full report

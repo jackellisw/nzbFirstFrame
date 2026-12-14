@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>nzbff report, {{.Date}}</title>
+<style>{{.CSS}}</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" focusable="false"><defs>
+{{- range $s := .Slots}}
+<pattern id="hatch-{{$s}}" class="c{{$s}}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" class="hatch-bg"/><line x1="1" y1="0" x2="1" y2="5" class="hatch-line"/></pattern>
+{{- end}}
+</defs></svg>
+<main class="wrap">
+
+<header class="head">
+<p class="eyebrow">nzbff report</p>
+<h1>First-frame latency by layer</h1>
+<p class="lead">Startup and seek times for {{len .Targets}} {{if eq (len .Targets) 1}}target{{else}}targets{{end}}, measured at each layer of the stack so every hop shows what it adds.</p>
+<dl class="meta">
+<div><dt>Measured</dt><dd><time datetime="{{.DateISO}}">{{.Date}}</time></dd></div>
+<div><dt>Run length</dt><dd>{{.Length}}</dd></div>
+<div><dt>Runs</dt><dd>{{.Runs}}</dd></div>
+<div><dt>Cache</dt><dd>{{.Cache}}</dd></div>
+<div><dt>Timeout</dt><dd>{{.Timeout}}</dd></div>
+</dl>
+<div class="legend">
+<span class="legend-title">Stack, top first</span>
+<ol class="keys">
+{{- range $i, $l := .Layers}}
+<li><button type="button" class="key" data-slot="{{$l.Slot}}" aria-pressed="false"><i class="sw c{{$l.Slot}}"></i>{{$l.Name}}</button>{{if lt (inc $i) (len $.Layers)}}<span class="arrow" aria-hidden="true">→</span>{{end}}</li>
+{{- end}}
+</ol>
+</div>
+</header>
+
+<section class="tiles" aria-label="Headline numbers">
+{{- range .Tiles}}
+<div class="tile">
+<p class="tile-label">{{.Label}}</p>
+<p class="tile-value">{{if .Layer}}<i class="sw sw-lg c{{.Layer.Slot}}"></i>{{end}}{{if .Alert}}{{template "alert"}}{{end}}{{.Value}}</p>
+<p class="tile-note">{{.Note}}</p>
+</div>
+{{- end}}
+</section>
+
+<section class="targets" aria-label="Targets">
+{{- range .Targets}}
+<article class="card{{if .HasFails}} has-fail{{end}}" id="{{.ID}}" aria-labelledby="{{.ID}}-h">
+<header class="card-head">
+<h2 id="{{.ID}}-h">{{.Name}}</h2>
+{{if .Runtime}}<p class="sub">{{.Runtime}}</p>{{end}}
+</header>
+
+<figure class="chart">
+<figcaption>
+<h3>Time to first frame</h3>
+<p class="mark-key"><span><svg width="18" height="10" aria-hidden="true"><rect x="0" y="2" width="18" height="6" rx="2" class="key-bar"/></svg>p50</span><span><svg width="6" height="14" aria-hidden="true"><line x1="3" x2="3" y1="0" y2="14" class="p95"/></svg>p95</span><span><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="4" class="key-dot"/></svg>one run</span></p>
+</figcaption>
+{{- range .Probes}}
+<div class="grp">{{.Name}}</div>
+{{- range .Cells}}{{$slot := .Layer.Slot}}
+<div class="row mk" data-slot="{{.Layer.Slot}}" tabindex="0" title="{{.Tip.Text}}" data-tv="{{.Tip.Value}}" data-tl="{{.Tip.Label}}" data-tx="{{.Tip.Detail}}">
+<span class="lab"><i class="sw c{{.Layer.Slot}}"></i>{{.Layer.Name}}</span>
+<svg class="plot" aria-hidden="true">{{template "grid" $.Ticks}}
+{{- if .OK}}
+<rect class="bar c{{.Layer.Slot}}" x="0" y="17" width="{{.Bar}}" height="8" rx="4"/><rect class="bar c{{.Layer.Slot}}" x="0" y="17" width="4" height="8"/>
+<line class="p95" x1="{{.P95}}" x2="{{.P95}}" y1="3" y2="27"/>
+{{- range .Dots}}<circle class="dot c{{$slot}}" cx="{{.}}" cy="9" r="4"/>{{end}}
+{{- else}}
+<text class="none" x="8" y="18">no successful run</text>
+{{- end}}
+</svg>
+<span class="val">{{if .OK}}{{.P50}}&nbsp;s{{end}}</span>
+{{if .Failed}}<span class="fail">{{template "alert"}}{{.Failed}} failed</span>{{end}}
+</div>
+{{- end}}
+{{- end}}
+{{template "axis" $.Ticks}}
+</figure>
+
+<figure class="chart split">
+<figcaption>
+<h3>Where the time goes</h3>
+<p class="mark-key">p50 at the top layer, split into what each layer adds, bottom of the stack first</p>
+</figcaption>
+{{- range .Splits}}
+<div class="row" tabindex="0" title="{{.Tip.Text}}" data-tv="{{.Tip.Value}}" data-tl="{{.Tip.Label}}" data-tx="{{.Tip.Detail}}">
+<span class="lab">{{.Probe}}</span>
+<svg class="plot" aria-hidden="true">{{template "grid" $.Ticks}}
+{{- if .Empty}}
+<text class="none" x="8" y="18">{{.Empty}}</text>
+{{- end}}
+{{- range .Segs}}
+<g class="mk" data-slot="{{.Layer.Slot}}" data-tv="{{.Tip.Value}}" data-tl="{{.Tip.Label}}" data-tx="{{.Tip.Detail}}">
+<rect class="seg c{{.Layer.Slot}}" x="{{.X}}" y="4" width="{{.W}}" height="20"{{if .Last}} rx="4"{{end}}/>
+{{- if .Last}}<rect class="seg c{{.Layer.Slot}}" x="{{.X}}" y="4" width="4" height="20"/>{{end}}
+{{- if .Label}}<text class="seg-label on-c{{.Layer.Slot}}" x="{{.LX}}" y="18">{{.Label}}</text>{{end}}
+</g>
+{{- end}}
+{{- range .Gaps}}<line class="gap" x1="{{.}}" x2="{{.}}" y1="4" y2="24"/>{{end}}
+{{- range .Negs}}
+<rect class="neg mk" fill="url(#hatch-{{.Layer.Slot}})" data-slot="{{.Layer.Slot}}" x="{{.X}}" y="4" width="{{.W}}" height="20" data-tv="{{.Tip.Value}}" data-tl="{{.Tip.Label}}" data-tx="{{.Tip.Detail}}"/>
+{{- end}}
+{{- if .Top}}<line class="p95" x1="{{.Top}}" x2="{{.Top}}" y1="0" y2="28"/>{{end}}
+</svg>
+<span class="val">{{.Total}}</span>
+</div>
+{{- end}}
+{{template "axis" $.Ticks}}
+{{- if or .Notes .Negative}}
+<ul class="notes">
+{{- range .Notes}}<li>{{.}}</li>{{end}}
+{{- if .Negative}}<li><svg width="18" height="10" aria-hidden="true"><rect width="18" height="10" class="neg-key"/></svg>Hatched: a layer measured faster than the one below it. Its hop is negative, so the bar ends at the tick.</li>{{end}}
+</ul>
+{{- end}}
+</figure>
+</article>
+{{- end}}
+</section>
+
+<section class="numbers" aria-labelledby="numbers-h">
+<h2 id="numbers-h">All numbers</h2>
+<p class="sub">Seconds. p50 and p95 interpolate between runs; failed runs are left out of every statistic.</p>
+<div class="tables">
+{{- range .Targets}}
+<div class="table-wrap">
+<table>
+<caption>{{.Name}}</caption>
+<thead><tr><th scope="col">Layer</th><th scope="col">n</th><th scope="col">failed</th><th scope="col">min</th><th scope="col">p50</th><th scope="col">p95</th><th scope="col">max</th></tr></thead>
+{{- range .Probes}}
+<tbody>
+<tr class="tgrp"><th scope="rowgroup" colspan="7">{{.Name}}</th></tr>
+{{- range .Cells}}
+<tr class="mk" data-slot="{{.Layer.Slot}}"><th scope="row"><i class="sw c{{.Layer.Slot}}"></i>{{.Layer.Name}}</th><td>{{.N}}</td><td>{{if .Failed}}<span class="fail">{{template "alert"}}{{.Failed}}</span>{{else}}0{{end}}</td><td>{{.Min}}</td><td class="strong">{{.P50}}</td><td>{{.P95s}}</td><td>{{.Max}}</td></tr>
+{{- end}}
+</tbody>
+{{- end}}
+</table>
+</div>
+{{- end}}
+</div>
+</section>
+
+{{if .Errors}}
+<section class="errors" aria-labelledby="errors-h">
+<h2 id="errors-h">Errors</h2>
+<ul class="err-list">
+{{- range .Errors}}
+<li><code>{{.Message}}</code><ul>{{range .Where}}<li>{{.}}</li>{{end}}</ul></li>
+{{- end}}
+</ul>
+</section>
+{{end}}
+
+<footer class="foot">{{.Tool}}. {{.Samples}} samples. This page makes no network requests.</footer>
+</main>
+<div id="tip" class="tip" role="tooltip" hidden></div>
+<script>{{.JS}}</script>
+</body>
+</html>
+{{- define "alert"}}<svg class="alert" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="7"/><path d="M4.5 4.5l5 5M9.5 4.5l-5 5"/></svg>{{end}}
+{{- define "grid"}}{{range .}}<line class="grid" x1="{{.At}}" x2="{{.At}}" y1="0" y2="100%"/>{{end}}{{end}}
+{{- define "axis"}}
+<div class="row axis" aria-hidden="true"><span class="lab"></span><svg class="plot">{{range $i, $t := .}}<text x="{{$t.At}}" y="14"{{if mod2 $i}} class="odd"{{end}}>{{$t.Label}}</text>{{end}}</svg><span class="val"></span></div>
+{{- end}}

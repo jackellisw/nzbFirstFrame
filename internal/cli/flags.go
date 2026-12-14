@@ -134,7 +134,7 @@ func registerProfile(fs *flag.FlagSet, o *overrides, withSeek bool) *profileFlag
 	o.int("warmup", "`n` discarded warmup runs before measuring", func(c *config.Config) *int { return &c.Profile.Warmup })
 	o.duration("timeout", "per-measurement `timeout`, e.g. 60s", func(c *config.Config) *config.Duration { return &c.Profile.Timeout })
 	o.duration("cooldown", "pause between iterations (`duration`, e.g. 2s)", func(c *config.Config) *config.Duration { return &c.Profile.Cooldown })
-	o.bool("cold-cache", "flush the rclone VFS cache before every iteration (needs rclone.rc_url)", func(c *config.Config) *bool { return &c.Profile.ColdCache })
+	o.bool("cold-cache", "make rclone forget the file (vfs/forget) before every iteration (needs rclone.rc_url)", func(c *config.Config) *bool { return &c.Profile.ColdCache })
 	if withSeek {
 		o.custom("seek", "comma-separated seek `points`, e.g. 10%,50%,00:42:00,90s", func(v string) (func(*config.Config), error) {
 			pts, err := config.ParseSeekPoints(v)
@@ -158,7 +158,7 @@ func registerProfile(fs *flag.FlagSet, o *overrides, withSeek bool) *profileFlag
 	// Tools & output
 	o.str("ffprobe", "ffprobe binary `path`", func(c *config.Config) *string { return &c.Tools.FFprobe })
 	o.str("ffmpeg", "ffmpeg binary `path`", func(c *config.Config) *string { return &c.Tools.FFmpeg })
-	o.custom("format", "output `format`: table, json, csv", func(v string) (func(*config.Config), error) {
+	o.custom("format", "output `format`: "+config.FormatNames(), func(v string) (func(*config.Config), error) {
 		f := config.OutputFormat(strings.ToLower(v))
 		return func(c *config.Config) { c.Output.Format = f }, nil
 	})
