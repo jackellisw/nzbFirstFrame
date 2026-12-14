@@ -86,14 +86,16 @@ func TestTerminalFitsWidth(t *testing.T) {
 
 func testFitsWidth(t *testing.T, r *result.Report) {
 	t.Helper()
-	for _, w := range []int{0, 60, 72, 80, 100, 120, 200} {
+	for _, w := range []int{0, 1, 20, 49, 50, 60, 72, 80, 100, 120, 200} {
 		for _, color := range []bool{false, true} {
 			out := renderTerminal(t, r, Options{Width: w, Color: color})
 			limit := w
 			if w == 0 {
 				limit = 80
 			}
-			limit = min(limit, 110)
+			// Below 50 columns the layout keeps its 50-column minimum and
+			// the terminal wraps; it must still render without panicking.
+			limit = min(max(limit, 50), 110)
 			for i, line := range strings.Split(out, "\n") {
 				if n := utf8.RuneCountInString(ansi.ReplaceAllString(line, "")); n > limit {
 					t.Errorf("width %d color %v: line %d is %d columns, over %d: %q", w, color, i+1, n, limit, line)

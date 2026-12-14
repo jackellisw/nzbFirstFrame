@@ -39,6 +39,9 @@ const (
 // OutputFormats lists every format, in the order help text shows them.
 var OutputFormats = []OutputFormat{FormatTerminal, FormatHTML, FormatJSON, FormatCSV}
 
+// FormatNames is OutputFormats for messages: "terminal, html, json, csv".
+func FormatNames() string { return joinNames(OutputFormats) }
+
 // Config is the full, resolved profiler configuration.
 type Config struct {
 	Jellyfin   JellyfinConfig   `yaml:"jellyfin"`
@@ -101,7 +104,8 @@ type ProfileConfig struct {
 	Timeout Duration `yaml:"timeout"`
 	// Cooldown is the pause between iterations.
 	Cooldown Duration `yaml:"cooldown"`
-	// ColdCache flushes the rclone VFS cache (via rc) before every iteration.
+	// ColdCache makes rclone forget the file (rc vfs/forget) before every
+	// iteration. It drops the directory entry, not cached file data.
 	ColdCache bool `yaml:"cold_cache"`
 	// SeekPoints are the positions to seek to, e.g. "10%", "50%", "00:42:00", "90s".
 	SeekPoints []SeekPoint `yaml:"seek_points"`

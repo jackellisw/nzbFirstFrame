@@ -3,6 +3,8 @@ package profiler
 import (
 	"strings"
 	"testing"
+
+	"github.com/jackellisw/nzbfirstframe/internal/config"
 )
 
 const nzbDoc = `<?xml version="1.0" encoding="UTF-8"?>
@@ -50,5 +52,15 @@ func TestNZBWithoutAPlayableFile(t *testing.T) {
 	_, err := parseNZB(strings.NewReader(`<nzb><file subject="x.par2"><segments><segment bytes="1" number="1">a@b</segment></segments></file></nzb>`))
 	if err == nil {
 		t.Fatal("want an error for an NZB holding only par2 files")
+	}
+}
+
+func TestRedactorMasksPasswordInInfinidyskURL(t *testing.T) {
+	for _, pass := range []string{"hunter2", "pa:ss&1", "p@ss!", "a b/c?d#e"} {
+		cfg := &config.Config{Infinidysk: config.InfinidyskConfig{URL: "http://dysk.test", Username: "u", Password: pass}}
+		in := infinidyskInput(cfg.Infinidysk)(config.Target{Path: "movies/x.mkv"})
+		if got, want := secretRedactor(cfg)(in), "http://u:***@dysk.test/movies/x.mkv"; got != want {
+			t.Errorf("password %q: redacted %q, want %q", pass, got, want)
+		}
 	}
 }

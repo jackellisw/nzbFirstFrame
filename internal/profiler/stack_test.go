@@ -103,6 +103,9 @@ func newFakeStack(t *testing.T) *fakeStack {
 		}
 	}
 	rcMux.HandleFunc("POST /rc/noop", rcAuth(func(w http.ResponseWriter, r *http.Request) { w.Write([]byte("{}")) }))
+	rcMux.HandleFunc("POST /vfs/stats", rcAuth(func(w http.ResponseWriter, r *http.Request) {
+		w.Write([]byte(`{"diskCache":{},"opt":{"CacheMode":"full"}}`))
+	}))
 	rcMux.HandleFunc("POST /vfs/forget", rcAuth(func(w http.ResponseWriter, r *http.Request) {
 		var in struct{ File string }
 		if err := json.NewDecoder(r.Body).Decode(&in); err != nil {

@@ -40,6 +40,9 @@ func TestRunMeasuresEveryCellOfTheStack(t *testing.T) {
 	if !strings.Contains(log.String(), "ffmpeg") {
 		t.Errorf("debug log doesn't show the commands run:\n%s", log.String())
 	}
+	if !strings.Contains(log.String(), "level=WARN") || !strings.Contains(log.String(), "vfs-cache-mode full") {
+		t.Errorf("want a warning that rclone's disk cache survives cold_cache:\n%.2000s", log.String())
+	}
 	for _, secret := range []string{apiKey, dyskPass, newsPass, rcPass} {
 		if strings.Contains(log.String(), secret) {
 			t.Errorf("debug log leaks secret %q", secret)

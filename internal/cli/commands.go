@@ -77,6 +77,7 @@ func runProfile(ctx context.Context, name string, args []string, stdout, stderr 
 		Logger:   logger,
 		Progress: stderr,
 		Live:     isTerminal(stderr),
+		Width:    terminalOptions(stderr).Width,
 	})
 	if rep == nil {
 		return err
@@ -109,10 +110,10 @@ func writeReport(stdout, stderr io.Writer, o config.OutputConfig, rep *result.Re
 func runReport(args []string, stdout, stderr io.Writer) error {
 	fs := newFlagSet("report", "report [flags] <results.json>", stderr)
 	out := config.OutputConfig{Format: config.FormatTerminal}
-	fs.Func("format", "output `format`: terminal, html, json, csv (default terminal)", func(v string) error {
+	fs.Func("format", "output `format`: "+config.FormatNames()+" (default terminal)", func(v string) error {
 		out.Format = config.OutputFormat(strings.ToLower(v))
 		if !slices.Contains(config.OutputFormats, out.Format) {
-			return fmt.Errorf("want terminal, html, json or csv")
+			return fmt.Errorf("want one of %s", config.FormatNames())
 		}
 		return nil
 	})

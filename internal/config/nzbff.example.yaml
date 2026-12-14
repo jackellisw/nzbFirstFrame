@@ -42,7 +42,7 @@ profile:
   warmup: 1                  # discarded runs before measuring
   timeout: 60s               # per first-frame / seek measurement
   cooldown: 2s               # pause between iterations
-  cold_cache: false          # flush rclone VFS cache before each run (needs rclone.rc_url)
+  cold_cache: false          # vfs/forget the file before each run (needs rclone.rc_url)
   seek_points: ["10%", "50%", "90%"]   # also accepts 90s, 1m30s, 00:42:00
 
 tools:

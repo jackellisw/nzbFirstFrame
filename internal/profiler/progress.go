@@ -13,15 +13,21 @@ import (
 // rewritten in place; otherwise each finished cell gets one line, so logs
 // stay short. A nil writer prints nothing.
 type progress struct {
-	w    io.Writer
-	live bool
+	w     io.Writer
+	live  bool
+	width int // columns; the live line stays shorter so it never wraps
 }
 
 // status rewrites the live line; it is a no-op when not live.
 func (p progress) status(parts ...string) {
-	if p.w != nil && p.live {
-		fmt.Fprintf(p.w, "\r\x1b[K  %s", strings.Join(parts, " · "))
+	if p.w == nil || !p.live {
+		return
 	}
+	line := []rune("  " + strings.Join(parts, " · "))
+	if n := p.width - 1; len(line) > n {
+		line = append(line[:max(n-1, 0)], '…')
+	}
+	fmt.Fprintf(p.w, "\r\x1b[K%s", string(line))
 }
 
 // done reports a finished cell from its recorded samples.

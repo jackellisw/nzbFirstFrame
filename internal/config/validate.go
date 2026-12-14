@@ -4,6 +4,8 @@ import (
 	"errors"
 	"fmt"
 	"net/url"
+	"path"
+	"path/filepath"
 	"slices"
 	"strings"
 )
@@ -15,6 +17,24 @@ func (c *Config) ApplyDerived() {
 	if len(c.Profile.Layers) == 0 {
 		c.Profile.Layers = c.configuredLayers()
 	}
+	for i := range c.Targets {
+		if c.Targets[i].Name == "" {
+			c.Targets[i].Name = c.Targets[i].derivedName(i)
+		}
+	}
+}
+
+// derivedName names an unnamed target after what identifies it.
+func (t Target) derivedName(i int) string {
+	switch {
+	case t.Path != "":
+		return path.Base(t.Path)
+	case t.JellyfinItemID != "":
+		return t.JellyfinItemID
+	case t.NZB != "":
+		return filepath.Base(t.NZB)
+	}
+	return fmt.Sprintf("target-%d", i+1)
 }
 
 // Finalize is ApplyDerived followed by Validate.
@@ -37,7 +57,7 @@ func (c *Config) Validate() error {
 	seen := map[Layer]bool{}
 	for _, l := range p.Layers {
 		if !slices.Contains(AllLayers, l) {
-			add("profile.layers: unknown layer %q (want one of %s)", l, joinLayers(AllLayers))
+			add("profile.layers: unknown layer %q (want one of %s)", l, joinNames(AllLayers))
 		}
 		if seen[l] {
 			add("profile.layers: %q listed twice", l)
@@ -57,7 +77,7 @@ func (c *Config) Validate() error {
 		add("profile.cooldown must be >= 0")
 	}
 	if p.ColdCache && c.Rclone.RCURL == "" {
-		add("profile.cold_cache requires rclone.rc_url (cache is flushed via vfs/forget)")
+		add("profile.cold_cache requires rclone.rc_url (files are forgotten via vfs/forget)")
 	}
 
 	// Layer connection settings
@@ -91,14 +111,11 @@ func (c *Config) Validate() error {
 	}
 	names := map[string]bool{}
 	for i, t := range c.Targets {
-		label := fmt.Sprintf("targets[%d]", i)
-		if t.Name != "" {
-			label = fmt.Sprintf("targets[%d] (%s)", i, t.Name)
-			if names[t.Name] {
-				add("%s: duplicate target name", label)
-			}
-			names[t.Name] = true
+		label := fmt.Sprintf("targets[%d] (%s)", i, t.Name)
+		if names[t.Name] {
+			add("%s: duplicate target name (give each target a unique name:)", label)
 		}
+		names[t.Name] = true
 		if c.HasLayer(LayerJellyfin) && t.JellyfinItemID == "" {
 			add("%s: jellyfin_item_id is required for the jellyfin layer", label)
 		}
@@ -121,7 +138,7 @@ func (c *Config) Validate() error {
 		add("tools.ffmpeg must not be empty")
 	}
 	if !slices.Contains(OutputFormats, c.Output.Format) {
-		add("output.format: unknown format %q (want terminal, html, json or csv)", c.Output.Format)
+		add("output.format: unknown format %q (want one of %s)", c.Output.Format, FormatNames())
 	}
 	switch strings.ToLower(c.Log.Level) {
 	case "debug", "info", "warn", "error":
@@ -148,10 +165,10 @@ func checkURL(errs *[]error, field, raw string) {
 	}
 }
 
-func joinLayers(ls []Layer) string {
-	s := make([]string, len(ls))
-	for i, l := range ls {
-		s[i] = string(l)
+func joinNames[T ~string](xs []T) string {
+	s := make([]string, len(xs))
+	for i, x := range xs {
+		s[i] = string(x)
 	}
 	return strings.Join(s, ", ")
 }
@@ -169,7 +186,7 @@ func ParseLayers(s string) ([]Layer, error) {
 		}
 		l := Layer(part)
 		if !slices.Contains(AllLayers, l) {
-			return nil, fmt.Errorf("unknown layer %q (want one of %s, or all)", part, joinLayers(AllLayers))
+			return nil, fmt.Errorf("unknown layer %q (want one of %s, or all)", part, joinNames(AllLayers))
 		}
 		out = append(out, l)
 	}

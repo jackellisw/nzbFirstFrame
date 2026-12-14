@@ -72,16 +72,21 @@ or `NO_COLOR` is set.
   point (`-ss` before `-i`), so it measures a cold open at that position.
 - **usenet:** wall time to connect, authenticate and fetch one whole article
   (`BODY`) from the NZB's largest non-par2 file: the first segment for
-  startup, or the segment at the seek point's share of the runtime.
+  startup, or the segment at the seek point's share of the runtime. For a
+  release split into RAR volumes that segment sits inside one volume, so the
+  position is approximate; article latency barely depends on which article
+  is fetched.
 - The runtime is probed once per target with `ffprobe`, and percentage seek
   points resolve against it.
 - Every run after the warmups is recorded. A run that fails or times out is
   kept as a failed sample, not dropped, and shows up in every output.
 - **Where the time goes** subtracts each layer's p50 from the p50 of the
-  layer above it. That split is only fair when caches are cold: without
-  `-cold-cache`, a layer measured after another may read bytes the first one
-  already pulled into the rclone VFS cache. infinidysk's own cache can't be
-  flushed from here.
+  layer above it. That split is only fair when no layer is served from a
+  cache another layer warmed. `-cold-cache` calls rclone's `vfs/forget`
+  before every run, which drops the file's directory entry but not cached
+  file data: rclone has no rc command for that. If the mount uses
+  `--vfs-cache-mode full`, nzbff warns, and repeat reads may come from
+  rclone's disk cache. infinidysk's own cache can't be flushed from here.
 - ffmpeg's process start adds a constant few tens of milliseconds to every
   ffmpeg layer. It cancels out of the layer-to-layer differences.
 

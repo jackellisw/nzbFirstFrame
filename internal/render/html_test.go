@@ -2,6 +2,7 @@ package render
 
 import (
 	"bytes"
+	"fmt"
 	"os"
 	"regexp"
 	"strings"
@@ -128,5 +129,49 @@ func TestHTMLRendersASingleLayer(t *testing.T) {
 	out := renderHTML(t, r)
 	if !strings.Contains(out, "fewer than two layers succeeded") {
 		t.Error("a split with nothing to attribute is not explained")
+	}
+}
+
+// The reviewer's case: usenet 1 s, infinidysk 0.5 s, rclone 2 s. The positive
+// hops stack to 2.5 s, past the slowest sample, and must stay on the axis.
+func TestHTMLSplitStaysOnItsAxis(t *testing.T) {
+	startup := result.Probe{Kind: result.Startup}
+	at := func(l config.Layer, d time.Duration) result.Sample {
+		return result.Sample{Target: "film", Layer: l, Probe: startup, Iteration: 1, Latency: result.Millis(d)}
+	}
+	r := &result.Report{
+		Layers:  []config.Layer{config.LayerRclone, config.LayerInfinidysk, config.LayerUsenet},
+		Probes:  []result.Probe{startup},
+		Targets: []result.Target{{Name: "film"}},
+		Samples: []result.Sample{
+			at(config.LayerUsenet, time.Second),
+			at(config.LayerInfinidysk, 500*time.Millisecond),
+			at(config.LayerRclone, 2*time.Second),
+		},
+	}
+	out := renderHTML(t, r)
+	seg := regexp.MustCompile(`class="seg[^"]*" x="([0-9.]+)%" y="4" width="([0-9.]+)%"`)
+	for _, m := range seg.FindAllStringSubmatch(out, -1) {
+		var x, w float64
+		fmt.Sscan(m[1], &x)
+		fmt.Sscan(m[2], &w)
+		if x+w > 100.01 {
+			t.Errorf("segment ends at %.2f%% of the axis: %s", x+w, m[0])
+		}
+	}
+}
+
+func TestHTMLTickLabelsAreRound(t *testing.T) {
+	for _, slowest := range []time.Duration{110 * time.Millisecond, 450 * time.Millisecond, 7300 * time.Millisecond} {
+		startup := result.Probe{Kind: result.Startup}
+		r := &result.Report{
+			Layers:  []config.Layer{config.LayerRclone},
+			Probes:  []result.Probe{startup},
+			Targets: []result.Target{{Name: "film"}},
+			Samples: []result.Sample{{Target: "film", Layer: config.LayerRclone, Probe: startup, Iteration: 1, Latency: result.Millis(slowest)}},
+		}
+		if noise := regexp.MustCompile(`\d\.\d{4,}\x{a0}s`).FindString(renderHTML(t, r)); noise != "" {
+			t.Errorf("slowest %s: tick label %q", slowest, noise)
+		}
 	}
 }

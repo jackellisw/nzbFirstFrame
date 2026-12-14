@@ -149,7 +149,7 @@ type errorView struct {
 
 func newPage(r *result.Report) pageView {
 	s := r.Summarize()
-	sc := newScale(r)
+	sc := newScale(r, s)
 	p := pageView{
 		CSS:     template.CSS(htmlCSS),
 		JS:      template.JS(htmlJS),
@@ -443,11 +443,22 @@ func errorsOf(r *result.Report) []errorView {
 // compares directly.
 type scale struct{ max, step float64 }
 
-func newScale(r *result.Report) scale {
+func newScale(r *result.Report, s result.Summary) scale {
 	var hi float64
 	for _, sm := range r.Samples {
 		if sm.Error == "" {
 			hi = max(hi, secs(sm.Latency))
+		}
+	}
+	// A split's positive hops can stack past every sample when a hop is
+	// negative, so the axis must reach their sum too.
+	for _, t := range r.Targets {
+		for _, p := range r.Probes {
+			var gross float64
+			for _, h := range r.Attribution(s, t.Name, p) {
+				gross += max(secs(h.Added), 0)
+			}
+			hi = max(hi, gross)
 		}
 	}
 	if hi <= 0 {
@@ -470,8 +481,10 @@ func (sc scale) pct(m result.Millis) string   { return pctStr(sc.frac(m)) }
 
 func (sc scale) ticks() []tickView {
 	var out []tickView
-	for v := 0.0; v <= sc.max+1e-9; v += sc.step {
-		out = append(out, tickView{At: pctStr(v / sc.max), Label: strconv.FormatFloat(v, 'f', -1, 64) + "\u00a0s"})
+	for i := 0; float64(i)*sc.step <= sc.max+1e-9; i++ {
+		v := float64(i) * sc.step
+		label := strconv.FormatFloat(math.Round(v*1e6)/1e6, 'f', -1, 64)
+		out = append(out, tickView{At: pctStr(v / sc.max), Label: label + "\u00a0s"})
 	}
 	return out
 }

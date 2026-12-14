@@ -182,7 +182,7 @@ func (f *ffmpegDriver) run(ctx context.Context, bin string, args []string) ([]by
 var logPrefix = regexp.MustCompile(`^\[[^\]]* @ 0x[0-9a-f]+\]\s*`)
 
 // lastLine returns the last non-empty line of ffmpeg's stderr, which carries
-// the cause without echoing the input URL.
+// the cause. ffprobe's may echo the input URL; callers redact it.
 func lastLine(b []byte) string {
 	lines := strings.Split(strings.TrimSpace(string(b)), "\n")
 	return logPrefix.ReplaceAllString(strings.TrimSpace(lines[len(lines)-1]), "")

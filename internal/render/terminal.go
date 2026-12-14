@@ -12,8 +12,13 @@ import (
 	"github.com/jackellisw/nzbfirstframe/internal/result"
 )
 
-// maxContent caps the layout on wide terminals so bars stay readable.
-const maxContent = 110
+// The layout caps at maxContent columns on wide terminals so bars stay
+// readable, and never shrinks below minContent, which leaves the bars about
+// ten cells; narrower terminals wrap.
+const (
+	maxContent = 110
+	minContent = 50
+)
 
 // SGR parameters. Only the 16 basic colours, so output follows the theme.
 const (
@@ -52,7 +57,7 @@ func terminal(w io.Writer, r *result.Report, o Options) error {
 	if width <= 0 {
 		width = 80
 	}
-	t := &term{color: o.Color, width: min(width, maxContent)}
+	t := &term{color: o.Color, width: max(min(width, maxContent), minContent)}
 	s := r.Summarize()
 	t.header(r)
 	for _, tg := range r.Targets {
@@ -98,7 +103,7 @@ func (t *term) header(r *result.Report) {
 	// only needs "nzbff v0.1.0".
 	tool, _, _ := strings.Cut(r.Tool, " (")
 	tool = truncate(tool, t.width-2-len(gap)-cells(when))
-	t.line("  ", t.paint(tool, sgrBold), strings.Repeat(" ", t.width-2-cells(tool)-cells(when)), t.paint(when, sgrDim))
+	t.line("  ", t.paint(tool, sgrBold), strings.Repeat(" ", max(t.width-2-cells(tool)-cells(when), 0)), t.paint(when, sgrDim))
 	t.line("  ", truncate("time to first frame and seek latency, per layer", t.width-2))
 
 	st := r.Settings
@@ -191,7 +196,7 @@ func (t *term) target(r *result.Report, s result.Summary, tg result.Target) {
 	}
 	name := truncate(tg.Name, t.width-2-cells(runtime)-len(gap)-cells(cols))
 	fill := t.width - 2 - cells(name) - cells(runtime) - cells(cols)
-	t.line("  ", t.paint(name, sgrBold), t.paint(runtime, sgrDim), strings.Repeat(" ", fill), t.paint(cols, sgrDim))
+	t.line("  ", t.paint(name, sgrBold), t.paint(runtime, sgrDim), strings.Repeat(" ", max(fill, 0)), t.paint(cols, sgrDim))
 
 	for _, g := range groups {
 		t.line()
@@ -304,7 +309,7 @@ func (t *term) attribution(hops []result.Hop) {
 		styled := t.paint(string(h.Layer), layerColor[h.Layer]) + " " + v
 		switch {
 		case i == 0:
-		case cells(plain)+len(sep)+cells(item) > width:
+		case cells(plain)+cells(sep)+cells(item) > width:
 			t.line(indent, cur)
 			cur, plain = "", ""
 		default:

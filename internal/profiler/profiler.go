@@ -10,8 +10,6 @@ import (
 	"log/slog"
 	"net/url"
 	"os/exec"
-	"path"
-	"path/filepath"
 	"slices"
 	"strings"
 	"time"
@@ -42,6 +40,9 @@ type Options struct {
 	Progress io.Writer
 	// Live rewrites the status line in place (Progress is a terminal).
 	Live bool
+	// Width is the terminal's width in columns; the live line is cut to
+	// fit, since a wrapped line can't be rewritten in place. 0 means 80.
+	Width int
 }
 
 // Run executes the profile described by opts. Failed measurements are
@@ -59,7 +60,7 @@ func Run(ctx context.Context, opts Options) (*result.Report, error) {
 		log:      log,
 		redact:   redact,
 		drivers:  newDrivers(cfg, log, redact),
-		progress: progress{w: opts.Progress, live: opts.Live},
+		progress: progress{w: opts.Progress, live: opts.Live, width: cmp.Or(opts.Width, 80)},
 	}
 	if cfg.Profile.ColdCache {
 		r.rc = &rcClient{cfg: cfg.Rclone, log: log}
@@ -156,6 +157,10 @@ func (r *runner) preflight(ctx context.Context) error {
 		defer cancel()
 		if err := r.rc.noop(ctx); err != nil {
 			errs = append(errs, fmt.Errorf("profile.cold_cache: rclone rc at %s is unreachable: %s", r.cfg.Rclone.RCURL, r.redact(err.Error())))
+		} else if full, err := r.rc.cachesReads(ctx); err != nil {
+			r.log.Debug("vfs/stats unavailable; can't tell whether rclone caches file data", "err", r.redact(err.Error()))
+		} else if full {
+			r.log.Warn("rclone runs with --vfs-cache-mode full: cold_cache forgets directory entries but can't evict cached file data, so repeat reads may be served from rclone's disk cache")
 		}
 	}
 	return errors.Join(errs...)
@@ -167,8 +172,8 @@ func (r *runner) usesFFmpeg(l config.Layer) bool {
 }
 
 func (r *runner) run(ctx context.Context, rep *result.Report, plan []plannedProbe) error {
-	for i, t := range r.cfg.Targets {
-		name := targetName(t, i)
+	for _, t := range r.cfg.Targets {
+		name := t.Name // config.ApplyDerived names every target
 		runtime := r.runtime(ctx, name, t)
 		if err := ctx.Err(); err != nil {
 			return err
@@ -291,29 +296,14 @@ func sleep(ctx context.Context, d time.Duration) error {
 	}
 }
 
-// targetName is the target's configured name, or a name derived from what
-// identifies it.
-func targetName(t config.Target, i int) string {
-	switch {
-	case t.Name != "":
-		return t.Name
-	case t.Path != "":
-		return path.Base(t.Path)
-	case t.JellyfinItemID != "":
-		return t.JellyfinItemID
-	case t.NZB != "":
-		return filepath.Base(t.NZB)
-	}
-	return fmt.Sprintf("target-%d", i+1)
-}
-
-// secretRedactor masks configured secrets, raw or URL-escaped, so they never
-// reach a log line or a report.
+// secretRedactor masks configured secrets, raw or in any of the URL escapings
+// the drivers use, so they never reach a log line or a report.
 func secretRedactor(cfg *config.Config) func(string) string {
 	var pairs []string
 	for _, s := range []string{cfg.Jellyfin.APIKey, cfg.Infinidysk.Password, cfg.Usenet.Password, cfg.Rclone.RCPassword} {
 		if s != "" {
-			pairs = append(pairs, s, "***", url.QueryEscape(s), "***", url.PathEscape(s), "***")
+			userinfo := strings.TrimPrefix(url.UserPassword("", s).String(), ":")
+			pairs = append(pairs, s, "***", url.QueryEscape(s), "***", url.PathEscape(s), "***", userinfo, "***")
 		}
 	}
 	return strings.NewReplacer(pairs...).Replace
