@@ -145,3 +145,37 @@ func TestConfigSubcommands(t *testing.T) {
 		t.Errorf("validate init'd config: exit %d out %q err %q", code, out, errOut)
 	}
 }
+
+func TestReportRerendersSavedRun(t *testing.T) {
+	fixture, err := filepath.Abs("../render/testdata/sample.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	writeConfig(t)
+
+	code, out, errOut := run(t, "report", "-format", "csv", fixture)
+	if code != 0 || !strings.HasPrefix(out, "target,layer,kind,point,") || !strings.Contains(out, "430 no such article") {
+		t.Errorf("csv: exit %d err %q out:\n%.300s", code, errOut, out)
+	}
+
+	code, _, errOut = run(t, "report", "-format", "json", "-o", "again.json", fixture)
+	if code != 0 || !strings.Contains(errOut, "wrote again.json") {
+		t.Fatalf("json -o: exit %d err %q", code, errOut)
+	}
+	// What -format json writes is itself a valid report input.
+	if code, out, errOut = run(t, "report", "-format", "csv", "again.json"); code != 0 || !strings.Contains(out, "dune-part-two") {
+		t.Errorf("re-reading json: exit %d err %q", code, errOut)
+	}
+
+	for _, args := range [][]string{
+		{"report"},
+		{"report", "-format", "pdf", fixture},
+	} {
+		if code, _, _ := run(t, args...); code != exitUsage {
+			t.Errorf("%v: exit %d, want %d", args, code, exitUsage)
+		}
+	}
+	if code, _, errOut := run(t, "report", "cfg.yaml"); code != exitFail || !strings.Contains(errOut, "decoding report") {
+		t.Errorf("non-report input: exit %d err %q", code, errOut)
+	}
+}

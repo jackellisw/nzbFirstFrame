@@ -34,7 +34,8 @@ func (p Probe) String() string {
 	return "seek " + p.Point
 }
 
-// Millis is a duration that reads and writes as fractional milliseconds.
+// Millis is a duration that reads and writes as fractional milliseconds,
+// rounded to the microsecond.
 type Millis time.Duration
 
 func (m Millis) D() time.Duration { return time.Duration(m) }
@@ -48,7 +49,7 @@ func (m *Millis) UnmarshalJSON(b []byte) error {
 	if err := json.Unmarshal(b, &f); err != nil {
 		return err
 	}
-	*m = Millis(f * 1e6)
+	*m = Millis(math.Round(f * 1e6))
 	return nil
 }
 
@@ -187,7 +188,7 @@ func percentile(xs []time.Duration, q float64) time.Duration {
 		return xs[len(xs)-1]
 	}
 	frac := pos - float64(lo)
-	return xs[lo] + time.Duration(frac*float64(xs[lo+1]-xs[lo]))
+	return xs[lo] + time.Duration(math.Round(frac*float64(xs[lo+1]-xs[lo])))
 }
 
 // Hop is the latency one layer adds on top of the layer beneath it.

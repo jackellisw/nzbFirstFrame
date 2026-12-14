@@ -78,10 +78,11 @@ func runProfile(ctx context.Context, name string, args []string, stdout, stderr 
 		Progress: stderr,
 		Live:     isTerminal(stderr),
 	})
-	if err != nil {
+	if rep == nil {
 		return err
 	}
-	return writeReport(stdout, stderr, cfg.Output, rep)
+	// A cancelled run still renders what it measured before stopping.
+	return errors.Join(err, writeReport(stdout, stderr, cfg.Output, rep))
 }
 
 // writeReport renders rep to the configured destination.
