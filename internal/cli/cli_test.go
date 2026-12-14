@@ -158,7 +158,7 @@ func TestReportRerendersSavedRun(t *testing.T) {
 		t.Errorf("csv: exit %d err %q out:\n%.300s", code, errOut, out)
 	}
 
-	code, _, errOut = run(t, "report", "-format", "json", "-o", "again.json", fixture)
+	code, _, errOut = run(t, "report", fixture, "-format", "json", "-o", "again.json")
 	if code != 0 || !strings.Contains(errOut, "wrote again.json") {
 		t.Fatalf("json -o: exit %d err %q", code, errOut)
 	}
@@ -170,6 +170,7 @@ func TestReportRerendersSavedRun(t *testing.T) {
 	for _, args := range [][]string{
 		{"report"},
 		{"report", "-format", "pdf", fixture},
+		{"report", fixture, "extra.json"},
 	} {
 		if code, _, _ := run(t, args...); code != exitUsage {
 			t.Errorf("%v: exit %d, want %d", args, code, exitUsage)

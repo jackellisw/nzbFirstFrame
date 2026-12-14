@@ -94,7 +94,10 @@ func (t *term) header(r *result.Report) {
 	if took := r.Finished.Sub(r.Started); took > 0 {
 		when += sep + dur(took)
 	}
-	tool := truncate(r.Tool, t.width-2-len(gap)-cells(when))
+	// The tool string carries build details after the version; the header
+	// only needs "nzbff v0.1.0".
+	tool, _, _ := strings.Cut(r.Tool, " (")
+	tool = truncate(tool, t.width-2-len(gap)-cells(when))
 	t.line("  ", t.paint(tool, sgrBold), strings.Repeat(" ", t.width-2-cells(tool)-cells(when)), t.paint(when, sgrDim))
 	t.line("  ", truncate("time to first frame and seek latency, per layer", t.width-2))
 
@@ -103,7 +106,7 @@ func (t *term) header(r *result.Report) {
 	if st.ColdCache {
 		cache = "cold cache"
 	}
-	settings := strings.Join([]string{plural(st.Iterations, "run"), fmt.Sprintf("%d warmup", st.Warmup), cache}, sep)
+	settings := strings.Join([]string{fmt.Sprintf("%d %s", st.Iterations, plural(st.Iterations, "run", "runs")), fmt.Sprintf("%d warmup", st.Warmup), cache}, sep)
 	t.line("  ", t.paint(truncate(settings, t.width-2), sgrDim))
 }
 
@@ -350,13 +353,6 @@ func dur(d time.Duration) string {
 	}
 	m := d.Round(time.Minute)
 	return fmt.Sprintf("%dh%02dm", m/time.Hour, m%time.Hour/time.Minute)
-}
-
-func plural(n int, word string) string {
-	if n == 1 {
-		return "1 " + word
-	}
-	return fmt.Sprintf("%d %ss", n, word)
 }
 
 // cells is the display width of plain text. Every glyph used here is one
