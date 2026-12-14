@@ -30,10 +30,14 @@ var AllLayers = []Layer{LayerJellyfin, LayerRclone, LayerInfinidysk, LayerUsenet
 type OutputFormat string
 
 const (
-	FormatTable OutputFormat = "table"
-	FormatJSON  OutputFormat = "json"
-	FormatCSV   OutputFormat = "csv"
+	FormatTerminal OutputFormat = "terminal" // charts for a human at a terminal
+	FormatHTML     OutputFormat = "html"     // self-contained report page
+	FormatJSON     OutputFormat = "json"     // full report; re-render it with `nzbff report`
+	FormatCSV      OutputFormat = "csv"      // one row per sample
 )
+
+// OutputFormats lists every format, in the order help text shows them.
+var OutputFormats = []OutputFormat{FormatTerminal, FormatHTML, FormatJSON, FormatCSV}
 
 // Config is the full, resolved profiler configuration.
 type Config struct {
@@ -146,7 +150,7 @@ func Default() *Config {
 			},
 		},
 		Tools:  ToolsConfig{FFprobe: "ffprobe", FFmpeg: "ffmpeg"},
-		Output: OutputConfig{Format: FormatTable},
+		Output: OutputConfig{Format: FormatTerminal},
 		Log:    LogConfig{Level: "info", Format: "text"},
 	}
 }

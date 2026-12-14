@@ -1,6 +1,4 @@
 // Package profiler runs first-frame and seek measurements across the stack.
-//
-// Not implemented yet — this is the seam the CLI calls into.
 package profiler
 
 import (
@@ -10,6 +8,7 @@ import (
 	"log/slog"
 
 	"github.com/jackellisw/nzbfirstframe/internal/config"
+	"github.com/jackellisw/nzbfirstframe/internal/result"
 )
 
 // Mode selects which measurements to run.
@@ -26,17 +25,18 @@ func (m Mode) Seek() bool    { return m == ModeAll || m == ModeSeek }
 
 // Options configures a profiling run.
 type Options struct {
-	Config *config.Config
+	Config *config.Config // finalized and validated
 	Mode   Mode
 	Logger *slog.Logger
-	Out    io.Writer // where results are rendered
+	// Progress receives a status line per measurement; nil disables it.
+	Progress io.Writer
+	// Live rewrites the status line in place (Progress is a terminal).
+	Live bool
 }
 
-// ErrNotImplemented is returned until measurement lands.
-var ErrNotImplemented = errors.New("profiling is not implemented yet (use -dry-run to inspect the plan)")
-
-// Run executes the profile described by opts.
-func Run(ctx context.Context, opts Options) error {
-	_ = ctx
-	return ErrNotImplemented
+// Run executes the profile described by opts. Failed measurements are
+// recorded as samples with an error; Run itself fails only when the run
+// can't proceed at all (e.g. ffmpeg is missing, or ctx is cancelled).
+func Run(ctx context.Context, opts Options) (*result.Report, error) {
+	return nil, errors.New("profiling is not implemented yet")
 }

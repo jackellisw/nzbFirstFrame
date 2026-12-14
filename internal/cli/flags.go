@@ -158,7 +158,7 @@ func registerProfile(fs *flag.FlagSet, o *overrides, withSeek bool) *profileFlag
 	// Tools & output
 	o.str("ffprobe", "ffprobe binary `path`", func(c *config.Config) *string { return &c.Tools.FFprobe })
 	o.str("ffmpeg", "ffmpeg binary `path`", func(c *config.Config) *string { return &c.Tools.FFmpeg })
-	o.custom("format", "output `format`: table, json, csv", func(v string) (func(*config.Config), error) {
+	o.custom("format", "output `format`: terminal, html, json, csv", func(v string) (func(*config.Config), error) {
 		f := config.OutputFormat(strings.ToLower(v))
 		return func(c *config.Config) { c.Output.Format = f }, nil
 	})

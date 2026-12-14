@@ -50,7 +50,7 @@ tools:
   ffmpeg: ffmpeg
 
 output:
-  format: table              # table | json | csv
+  format: terminal           # terminal | html | json | csv
   path: ""                   # empty or "-" = stdout
 
 log:

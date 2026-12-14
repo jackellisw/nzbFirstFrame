@@ -120,10 +120,8 @@ func (c *Config) Validate() error {
 	if c.Tools.FFmpeg == "" {
 		add("tools.ffmpeg must not be empty")
 	}
-	switch c.Output.Format {
-	case FormatTable, FormatJSON, FormatCSV:
-	default:
-		add("output.format: unknown format %q (want table, json or csv)", c.Output.Format)
+	if !slices.Contains(OutputFormats, c.Output.Format) {
+		add("output.format: unknown format %q (want terminal, html, json or csv)", c.Output.Format)
 	}
 	switch strings.ToLower(c.Log.Level) {
 	case "debug", "info", "warn", "error":
