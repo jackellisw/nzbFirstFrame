@@ -23,9 +23,10 @@ import (
 type fakeStack struct {
 	cfg *config.Config
 
-	mu      sync.Mutex
-	forgets []string // files passed to vfs/forget, in order
-	bodies  []string // message IDs fetched with BODY, in order
+	mu         sync.Mutex
+	forgets    []string // files passed to vfs/forget, in order
+	bodies     []string // message IDs fetched with BODY, in order
+	challenges int      // infinidysk requests turned away for lack of credentials
 }
 
 const (
@@ -80,6 +81,9 @@ func newFakeStack(t *testing.T) *fakeStack {
 	files := http.FileServer(http.Dir(root))
 	dysk := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if u, p, ok := r.BasicAuth(); !ok || u != dyskUser || p != dyskPass {
+			s.mu.Lock()
+			s.challenges++
+			s.mu.Unlock()
 			w.Header().Set("WWW-Authenticate", `Basic realm="infinidysk"`)
 			http.Error(w, "unauthorized", http.StatusUnauthorized)
 			return
@@ -243,4 +247,10 @@ func (s *fakeStack) bodyCalls() []string {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	return append([]string(nil), s.bodies...)
+}
+
+func (s *fakeStack) authChallenges() int {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return s.challenges
 }

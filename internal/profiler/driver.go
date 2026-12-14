@@ -29,13 +29,19 @@ type driver interface {
 // infinidysk are all measured with ffmpeg and differ only in the input they
 // hand it; usenet speaks NNTP.
 func newDrivers(cfg *config.Config, log *slog.Logger, redact func(string) string) map[config.Layer]driver {
-	ff := func(input func(config.Target) string) *ffmpegDriver {
-		return &ffmpegDriver{tools: cfg.Tools, input: input, log: log, redact: redact}
+	ff := func(input func(config.Target) string, inputOpts ...string) *ffmpegDriver {
+		return &ffmpegDriver{tools: cfg.Tools, input: input, inputOpts: inputOpts, log: log, redact: redact}
+	}
+	var dyskOpts []string
+	if cfg.Infinidysk.Username != "" {
+		// Send credentials up front, as rclone does, rather than paying for a
+		// 401 challenge on every open.
+		dyskOpts = []string{"-auth_type", "basic"}
 	}
 	return map[config.Layer]driver{
 		config.LayerJellyfin:   ff(jellyfinInput(cfg.Jellyfin)),
 		config.LayerRclone:     ff(rcloneInput(cfg.Rclone)),
-		config.LayerInfinidysk: ff(infinidyskInput(cfg.Infinidysk)),
+		config.LayerInfinidysk: ff(infinidyskInput(cfg.Infinidysk), dyskOpts...),
 		config.LayerUsenet:     &nntpDriver{cfg: cfg.Usenet, log: log, nzbs: map[string]nzbChoice{}},
 	}
 }
@@ -106,10 +112,11 @@ func (p position) fraction() (float64, error) {
 
 // ffmpegDriver times ffmpeg decoding the first video frame of its input.
 type ffmpegDriver struct {
-	tools  config.ToolsConfig
-	input  func(config.Target) string
-	log    *slog.Logger
-	redact func(string) string
+	tools     config.ToolsConfig
+	input     func(config.Target) string
+	inputOpts []string // options that apply to opening the input
+	log       *slog.Logger
+	redact    func(string) string
 }
 
 func (f *ffmpegDriver) measure(ctx context.Context, t config.Target, at position) (time.Duration, error) {
@@ -123,6 +130,7 @@ func (f *ffmpegDriver) measure(ctx context.Context, t config.Target, at position
 	if at.seek != nil {
 		args = append(args, "-ss", strconv.FormatFloat(off.Seconds(), 'f', 3, 64))
 	}
+	args = append(args, f.inputOpts...)
 	args = append(args, "-i", f.input(t), "-map", "0:v:0", "-frames:v", "1", "-f", "null", "-")
 
 	start := time.Now()
@@ -139,7 +147,8 @@ func (f *ffmpegDriver) measure(ctx context.Context, t config.Target, at position
 
 // runtime probes the duration of the target's media with ffprobe.
 func (f *ffmpegDriver) runtime(ctx context.Context, t config.Target) (time.Duration, error) {
-	out, err := f.run(ctx, f.tools.FFprobe, []string{"-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f.input(t)})
+	args := append([]string{"-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0"}, f.inputOpts...)
+	out, err := f.run(ctx, f.tools.FFprobe, append(args, f.input(t)))
 	if err != nil {
 		return 0, err
 	}

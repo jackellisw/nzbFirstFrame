@@ -104,6 +104,9 @@ func TestRunMeasuresEveryCellOfTheStack(t *testing.T) {
 			t.Errorf("fetched %q, want only articles of the video file", id)
 		}
 	}
+	if n := s.authChallenges(); n != 0 {
+		t.Errorf("infinidysk answered %d requests with a 401; credentials should be sent up front", n)
+	}
 	if lines := strings.Count(progress.String(), "\n"); lines != cells {
 		t.Errorf("progress printed %d lines, want one per cell (%d):\n%s", lines, cells, progress.String())
 	}
